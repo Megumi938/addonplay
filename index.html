@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AddonPlayer — Central de Streaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 17V13C4 8.02944 8.02944 4 13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M4 17V15C4 12.2386 6.23858 10 9 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <circle cx="4" cy="19" r="2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="brand-name">Addon<b>Player</b></span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="addons">Addons</button>
+    <button class="tab" data-view="browse">Explorar</button>
+    <button class="tab" data-view="favorites">Favoritos</button>
+    <button class="tab" data-view="history">Histórico</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- VIEW: ADDONS -->
+  <section class="view active" id="view-addons">
+    <div class="panel install-panel">
+      <h1 class="section-title">Instalar addon</h1>
+      <p class="section-sub">Cole a URL de um <code>manifest.json</code>. Formato Stremio ou lista simples — o AddonPlayer detecta sozinho.</p>
+      <form id="install-form" class="install-row">
+        <input id="manifest-url" type="url" placeholder="https://exemplo.dev/manifest.json" autocomplete="off" required>
+        <button type="submit" class="btn-primary">
+          <span>Instalar</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <div id="install-status" class="status-line"></div>
+    </div>
+
+    <h2 class="section-title small">Instalados <span id="addon-count" class="count-badge">0</span></h2>
+    <div id="addon-grid" class="addon-grid">
+      <div class="empty-state">
+        <div class="signal-icon">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p>Nenhum addon instalado ainda.<br>Cole um manifest acima para começar a sintonizar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: BROWSE -->
+  <section class="view" id="view-browse">
+    <div class="browse-header">
+      <div>
+        <h1 class="section-title">Explorar catálogo</h1>
+        <p class="section-sub" id="browse-sub">Selecione um addon instalado para ver o catálogo.</p>
+      </div>
+      <div class="browse-controls">
+        <select id="select-addon" class="select-input"></select>
+        <select id="select-type" class="select-input"></select>
+        <select id="select-catalog" class="select-input"></select>
+      </div>
+    </div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+    <div id="catalog-status" class="status-line"></div>
+  </section>
+
+  <!-- VIEW: FAVORITES -->
+  <section class="view" id="view-favorites">
+    <h1 class="section-title">Favoritos</h1>
+    <p class="section-sub">Itens marcados como favoritos ficam salvos neste dispositivo.</p>
+    <div id="favorites-grid" class="catalog-grid"></div>
+  </section>
+
+  <!-- VIEW: HISTORY -->
+  <section class="view" id="view-history">
+    <div class="browse-header">
+      <div>
+        <h1 class="section-title">Histórico</h1>
+        <p class="section-sub">O que você assistiu recentemente.</p>
+      </div>
+      <button id="clear-history" class="btn-ghost">Limpar histórico</button>
+    </div>
+    <div id="history-grid" class="catalog-grid"></div>
+  </section>
+
+</main>
+
+<!-- PLAYER MODAL -->
+<div id="player-modal" class="modal">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <span id="player-title">Reproduzindo</span>
+      <button id="player-close" class="icon-btn">✕</button>
+    </div>
+    <video id="video" controls playsinline></video>
+    <div id="stream-list" class="stream-list"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
